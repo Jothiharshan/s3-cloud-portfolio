@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f6f7f3">
   <meta name="description" content="A cloud learning portfolio exploring Amazon S3, access control, and static website hosting.">
   <title>Cloudfolio — S3 Portfolio Project</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       color-scheme: light;
@@ -246,25 +247,6 @@
 
     .button-arrow {
       font-size: 1.12rem;
-    }
-
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 28px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .hero-tags li {
-      padding: 5px 10px;
-      border: 1px solid #e1e8df;
-      border-radius: 999px;
-      color: #64716b;
-      background: rgb(255 255 255 / 50%);
-      font-size: 0.73rem;
-      font-weight: 650;
     }
 
     .storage-scene {
@@ -939,17 +921,18 @@
           <h1 id="hero-title">Ideas deserve a home in the <span class="headline-accent">cloud.</span></h1>
           <p class="hero-copy">
             A hands-on portfolio exploring how to store, protect, and publish
-            files with Amazon S3 — built with simple, responsive HTML and CSS.
+            files with Amazon S3 — built with responsive HTML, custom CSS, and
+            Tailwind utility classes.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">Explore the project <span class="button-arrow" aria-hidden="true">→</span></a>
             <a class="button button-secondary" href="https://github.com/Jothiharshan/s3-cloud-portfolio" target="_blank" rel="noopener noreferrer">View source code ↗</a>
           </div>
-          <ul class="hero-tags" aria-label="Project topics">
-            <li>Amazon S3</li>
-            <li>Access control</li>
-            <li>Static websites</li>
-            <li>HTML &amp; CSS</li>
+          <ul class="mt-7 flex list-none flex-wrap gap-2 p-0" aria-label="Project topics">
+            <li class="rounded-full border border-emerald-100 bg-white/70 px-3 py-1 text-xs font-semibold tracking-wide text-slate-600">Amazon S3</li>
+            <li class="rounded-full border border-emerald-100 bg-white/70 px-3 py-1 text-xs font-semibold tracking-wide text-slate-600">Access control</li>
+            <li class="rounded-full border border-emerald-100 bg-white/70 px-3 py-1 text-xs font-semibold tracking-wide text-slate-600">Static websites</li>
+            <li class="rounded-full border border-emerald-100 bg-white/70 px-3 py-1 text-xs font-semibold tracking-wide text-slate-600">HTML &amp; CSS</li>
           </ul>
         </div>
 
@@ -1001,22 +984,22 @@
             </p>
           </div>
           <div class="principles" aria-label="S3 concepts covered">
-            <article class="principle">
+            <article class="principle transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
               <span class="principle-number">01 / STORAGE</span>
               <strong>Buckets &amp; objects</strong>
               <p>Organize files and understand how S3 stores each object.</p>
             </article>
-            <article class="principle">
+            <article class="principle transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
               <span class="principle-number">02 / CONTROL</span>
               <strong>Permissions</strong>
               <p>Use deliberate access rules and avoid exposing private files.</p>
             </article>
-            <article class="principle">
+            <article class="principle transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
               <span class="principle-number">03 / CLASSES</span>
               <strong>Storage choices</strong>
               <p>Compare storage classes for different access patterns.</p>
             </article>
-            <article class="principle">
+            <article class="principle transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
               <span class="principle-number">04 / DELIVERY</span>
               <strong>Static hosting</strong>
               <p>Publish website files and test the resulting endpoint.</p>
