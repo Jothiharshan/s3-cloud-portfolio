@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <meta name="description" content="A cloud learning portfolio exploring Amazon S3, access control, and static website hosting.">
+  <title>Cloudfolio — S3 Portfolio Project</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f7f3;
+      --white: #fff;
+      --ink: #17241f;
+      --muted: #64716b;
+      --line: #e1e7e1;
+      --green: #0a765b;
+      --green-dark: #075542;
+      --lime: #c9ef74;
+      --pale-green: #e8f4ec;
+      --blue: #dcecff;
+      --content: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.65 "Segoe UI", Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #14876a;
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      z-index: 3;
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: white;
+      background: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: min(var(--content), calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid var(--line);
+      background: rgb(246 247 243 / 92%);
+    }
+
+    .navigation {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--lime);
+      background: var(--green-dark);
+      font-size: 0.8rem;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-links .nav-cta {
+      padding: 9px 15px;
+      border: 1px solid #b7d9c7;
+      border-radius: 8px;
+      color: var(--green-dark);
+      background: #f4fbf5;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 630px;
+      grid-template-columns: 1fr 0.94fr;
+      align-items: center;
+      gap: 64px;
+      padding-block: 80px 92px;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 40px;
+      left: -120px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgb(201 239 116 / 18%);
+      content: "";
+      filter: blur(1px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 22px;
+      color: var(--green);
+      font-size: 0.76rem;
+      font-weight: 850;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e8a448;
+      content: "";
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin-bottom: 22px;
+      font-size: clamp(3.2rem, 6.7vw, 5.7rem);
+      letter-spacing: -0.075em;
+      line-height: 0.98;
+    }
+
+    .headline-accent {
+      color: var(--green);
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      margin-bottom: 29px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: 0.91rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: white;
+      background: var(--green-dark);
+      box-shadow: 0 8px 20px rgb(7 85 66 / 14%);
+    }
+
+    .button-primary:hover {
+      background: var(--green);
+    }
+
+    .button-secondary {
+      border-color: var(--line);
+      color: var(--ink);
+      background: rgb(255 255 255 / 62%);
+    }
+
+    .button-secondary:hover {
+      background: white;
+    }
+
+    .button-arrow {
+      font-size: 1.12rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-tags li {
+      padding: 5px 10px;
+      border: 1px solid #e1e8df;
+      border-radius: 999px;
+      color: #64716b;
+      background: rgb(255 255 255 / 50%);
+      font-size: 0.73rem;
+      font-weight: 650;
+    }
+
+    .storage-scene {
+      position: relative;
+      padding: 28px;
+      border: 1px solid #d6e2d9;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 86% 9%, rgb(201 239 116 / 22%), transparent 48%),
+        linear-gradient(145deg, #fff, #edf5ed);
+      box-shadow: 0 25px 65px rgb(30 61 46 / 10%);
+    }
+
+    .scene-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding-bottom: 21px;
+      border-bottom: 1px solid #e1e9e1;
+    }
+
+    .scene-heading strong {
+      font-size: 0.89rem;
+    }
+
+    .scene-heading span {
+      color: var(--green);
+      font-size: 0.67rem;
+      font-weight: 850;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .bucket {
+      position: relative;
+      display: grid;
+      min-height: 250px;
+      place-items: center;
+      margin-block: 24px 18px;
+      overflow: hidden;
+      border: 1px solid rgb(7 85 66 / 8%);
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgb(255 255 255 / 85%), rgb(239 247 235 / 88%));
+    }
+
+    .bucket::before, .bucket::after {
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      border: 1px solid rgb(10 118 91 / 9%);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .bucket::after {
+      width: 210px;
+      height: 210px;
+    }
+
+    .bucket-core {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 112px;
+      height: 112px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 48%);
+      border-radius: 32px;
+      color: var(--lime);
+      background: linear-gradient(145deg, #148566, #075542);
+      box-shadow: 0 17px 35px rgb(7 85 66 / 23%);
+      font-size: 2rem;
+      font-weight: 850;
+      letter-spacing: -0.07em;
+      transform: rotate(-7deg);
+    }
+
+    .file-float {
+      position: absolute;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border: 1px solid rgb(216 227 216 / 95%);
+      border-radius: 10px;
+      color: #42514a;
+      background: rgb(255 255 255 / 91%);
+      box-shadow: 0 7px 17px rgb(32 58 43 / 9%);
+      font-size: 0.7rem;
+      font-weight: 750;
+    }
+
+    .file-float::before {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      border-radius: 7px;
+      color: var(--green);
+      background: var(--pale-green);
+      content: "F";
+      font-size: 0.68rem;
+      font-weight: 850;
+    }
+
+    .file-one {
+      top: 28px;
+      left: 20px;
+    }
+
+    .file-two {
+      right: 15px;
+      bottom: 24px;
+    }
+
+    .bucket-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .meta-cell {
+      padding: 12px 14px;
+      border: 1px solid #e1e9e1;
+      border-radius: 10px;
+      background: rgb(255 255 255 / 63%);
+    }
+
+    .meta-cell span, .meta-cell strong {
+      display: block;
+    }
+
+    .meta-cell span {
+      margin-bottom: 3px;
+      color: #7b8881;
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .meta-cell strong {
+      color: #34443b;
+      font-size: 0.76rem;
+    }
+
+    .section {
+      padding-block: 84px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      margin-bottom: 9px;
+      color: var(--green);
+      font-size: 0.72rem;
+      font-weight: 850;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      letter-spacing: -0.06em;
+      line-height: 1.08;
+    }
+
+    .section-intro {
+      max-width: 405px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .about-copy {
+      max-width: 450px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .principle {
+      min-height: 138px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgb(255 255 255 / 68%);
+    }
+
+    .principle-number {
+      display: block;
+      margin-bottom: 11px;
+      color: var(--green);
+      font-size: 0.68rem;
+      font-weight: 850;
+      letter-spacing: 0.1em;
+    }
+
+    .principle strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.85rem;
+    }
+
+    .principle p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      overflow: hidden;
+      border: 1px solid #144e40;
+      border-radius: 19px;
+      color: white;
+      background: #0b3028;
+      box-shadow: 0 20px 55px rgb(10 58 43 / 14%);
+    }
+
+    .project-visual {
+      position: relative;
+      display: grid;
+      min-height: 330px;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgb(201 239 116 / 20%), transparent 54%),
+        linear-gradient(145deg, #0d5b45, #09281f);
+    }
+
+    .project-visual::before, .project-visual::after {
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border: 1px solid rgb(201 239 116 / 21%);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .project-visual::after {
+      width: 175px;
+      height: 175px;
+    }
+
+    .project-emblem {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 116px;
+      height: 116px;
+      place-items: center;
+      border-radius: 34px;
+      color: var(--green-dark);
+      background: var(--lime);
+      box-shadow: 0 18px 40px rgb(0 0 0 / 20%);
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -0.08em;
+      transform: rotate(-8deg);
+    }
+
+    .project-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(28px, 5vw, 54px);
+    }
+
+    .project-label {
+      align-self: flex-start;
+      margin-bottom: 18px;
+      padding: 6px 10px;
+      border: 1px solid rgb(201 239 116 / 24%);
+      border-radius: 999px;
+      color: var(--lime);
+      font-size: 0.66rem;
+      font-weight: 850;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .project-info h3 {
+      margin-bottom: 12px;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      letter-spacing: -0.05em;
+      line-height: 1.1;
+    }
+
+    .project-info p {
+      max-width: 480px;
+      margin-bottom: 21px;
+      color: #c2d7cd;
+      font-size: 0.9rem;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 9px;
+      margin: 0 0 25px;
+      padding: 0;
+      color: #e4efe8;
+      font-size: 0.8rem;
+      list-style: none;
+    }
+
+    .project-list li::before {
+      margin-right: 9px;
+      color: var(--lime);
+      content: "↗";
+    }
+
+    .project-info .button {
+      align-self: flex-start;
+      color: var(--green-dark);
+      background: var(--lime);
+    }
+
+    .project-info .button:hover {
+      background: #dbfa9a;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgb(255 255 255 / 68%);
+    }
+
+    .workflow-step {
+      min-height: 180px;
+      padding: 22px;
+    }
+
+    .workflow-step + .workflow-step {
+      border-left: 1px solid var(--line);
+    }
+
+    .workflow-step span {
+      display: block;
+      margin-bottom: 17px;
+      color: var(--green);
+      font-size: 0.7rem;
+      font-weight: 850;
+      letter-spacing: 0.1em;
+    }
+
+    .workflow-step h3 {
+      margin-bottom: 8px;
+      font-size: 0.91rem;
+    }
+
+    .workflow-step p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .closing {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-block: 0 78px;
+      padding: 29px 32px;
+      border-radius: 15px;
+      background: var(--lime);
+    }
+
+    .closing h2 {
+      margin-bottom: 6px;
+      font-size: 1.48rem;
+    }
+
+    .closing p {
+      margin-bottom: 0;
+      color: #4a5d40;
+      font-size: 0.86rem;
+    }
+
+    .closing .button {
+      flex: 0 0 auto;
+      color: white;
+      background: var(--green-dark);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: #738078;
+      font-size: 0.77rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-inner a {
+      color: var(--green-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding-block: 70px;
+      }
+
+      .hero-copy {
+        max-width: 650px;
+      }
+
+      .storage-scene {
+        width: min(100%, 590px);
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .project-card {
+        grid-template-columns: 0.8fr 1.2fr;
+      }
+
+      .workflow {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .workflow-step:nth-child(3) {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .workflow-step:nth-child(4) {
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(var(--content), calc(100% - 36px));
+      }
+
+      .navigation {
+        min-height: 68px;
+      }
+
+      .brand {
+        gap: 8px;
+        font-size: 0.73rem;
+      }
+
+      .brand-mark {
+        width: 33px;
+        height: 33px;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .nav-links a {
+        font-size: 0.76rem;
+      }
+
+      .nav-links a:first-child {
+        display: none;
+      }
+
+      .nav-links .nav-cta {
+        padding: 7px 10px;
+      }
+
+      .hero {
+        gap: 36px;
+        padding-block: 60px;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 13vw, 4.5rem);
+      }
+
+      .hero-copy {
+        font-size: 0.98rem;
+      }
+
+      .storage-scene {
+        padding: 18px;
+      }
+
+      .bucket {
+        min-height: 220px;
+      }
+
+      .file-one {
+        left: 10px;
+      }
+
+      .file-two {
+        right: 9px;
+      }
+
+      .section {
+        padding-block: 62px;
+      }
+
+      .principles {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-visual {
+        min-height: 210px;
+      }
+
+      .project-emblem {
+        width: 92px;
+        height: 92px;
+        border-radius: 27px;
+        font-size: 1.8rem;
+      }
+
+      .workflow {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow-step {
+        min-height: 0;
+      }
+
+      .workflow-step + .workflow-step {
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .closing {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 55px;
+        padding: 24px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+
+      .brand {
+        font-size: 0.66rem;
+        letter-spacing: 0.04em;
+      }
+
+      .nav-links {
+        gap: 8px;
+      }
+
+      .nav-links a {
+        font-size: 0.7rem;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .bucket-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding-block: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="navigation container" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Cloudfolio home">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span>Cloudfolio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a class="nav-cta" href="#workflow">S3 journey <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Module 03 · Amazon S3 &amp; cloud storage</p>
+          <h1 id="hero-title">Ideas deserve a home in the <span class="headline-accent">cloud.</span></h1>
+          <p class="hero-copy">
+            A hands-on portfolio exploring how to store, protect, and publish
+            files with Amazon S3 — built with simple, responsive HTML and CSS.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore the project <span class="button-arrow" aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="https://github.com/Jothiharshan/s3-cloud-portfolio" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+          </div>
+          <ul class="hero-tags" aria-label="Project topics">
+            <li>Amazon S3</li>
+            <li>Access control</li>
+            <li>Static websites</li>
+            <li>HTML &amp; CSS</li>
+          </ul>
+        </div>
+
+        <aside class="storage-scene" aria-label="Illustration of a static portfolio stored in an S3 bucket">
+          <div class="scene-heading">
+            <strong>Static site storage</strong>
+            <span>Project 03</span>
+          </div>
+          <div class="bucket">
+            <span class="file-float file-one">index.html</span>
+            <span class="bucket-core" aria-hidden="true">S3</span>
+            <span class="file-float file-two">assets / portfolio</span>
+          </div>
+          <div class="bucket-meta">
+            <div class="meta-cell">
+              <span>Storage</span>
+              <strong>Amazon S3</strong>
+            </div>
+            <div class="meta-cell">
+              <span>Access</span>
+              <strong>Least privilege</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">About this portfolio</p>
+            <h2 id="about-title">Learning cloud storage,<br>one object at a time.</h2>
+          </div>
+          <p class="section-intro">
+            This project turns the S3 learning objectives into a clear,
+            practical walkthrough — from creating a bucket to serving a website.
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              Amazon S3 stores data as objects inside buckets. For this module,
+              the goal is to understand that model, learn how permissions work,
+              and prepare a static portfolio for website hosting.
+            </p>
+            <p>
+              The live preview is a static site. The S3 workflow below describes
+              the target deployment so the project can be completed in an AWS
+              account.
+            </p>
+          </div>
+          <div class="principles" aria-label="S3 concepts covered">
+            <article class="principle">
+              <span class="principle-number">01 / STORAGE</span>
+              <strong>Buckets &amp; objects</strong>
+              <p>Organize files and understand how S3 stores each object.</p>
+            </article>
+            <article class="principle">
+              <span class="principle-number">02 / CONTROL</span>
+              <strong>Permissions</strong>
+              <p>Use deliberate access rules and avoid exposing private files.</p>
+            </article>
+            <article class="principle">
+              <span class="principle-number">03 / CLASSES</span>
+              <strong>Storage choices</strong>
+              <p>Compare storage classes for different access patterns.</p>
+            </article>
+            <article class="principle">
+              <span class="principle-number">04 / DELIVERY</span>
+              <strong>Static hosting</strong>
+              <p>Publish website files and test the resulting endpoint.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Featured project</p>
+            <h2 id="projects-title">A portfolio, ready for S3.</h2>
+          </div>
+          <p class="section-intro">
+            One lightweight website. No frameworks, build tools, or external
+            dependencies — just the files needed for a static site.
+          </p>
+        </div>
+        <article class="project-card">
+          <div class="project-visual" aria-hidden="true">
+            <span class="project-emblem">S3</span>
+          </div>
+          <div class="project-info">
+            <span class="project-label">Module 03 · Cloud storage</span>
+            <h3>Cloud Storage Portfolio</h3>
+            <p>
+              A responsive portfolio concept demonstrating S3 buckets, object
+              storage, basic access-control thinking, and static website hosting.
+            </p>
+            <ul class="project-list">
+              <li>Semantic, responsive HTML and CSS</li>
+              <li>Organized for simple static-file deployment</li>
+              <li>Designed around least-privilege learning</li>
+            </ul>
+            <a class="button" href="https://github.com/Jothiharshan/s3-cloud-portfolio" target="_blank" rel="noopener noreferrer">Browse the project files <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="workflow" aria-labelledby="workflow-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">The S3 journey</p>
+            <h2 id="workflow-title">Four steps to a static site.</h2>
+          </div>
+          <p class="section-intro">
+            A simple deployment path for the AWS console. Use a dedicated
+            learning bucket and keep private data out of public website storage.
+          </p>
+        </div>
+        <div class="workflow">
+          <article class="workflow-step">
+            <span>STEP 01</span>
+            <h3>Create a bucket</h3>
+            <p>Choose a globally unique name and an appropriate AWS region.</p>
+          </article>
+          <article class="workflow-step">
+            <span>STEP 02</span>
+            <h3>Upload site files</h3>
+            <p>Add the HTML page and any public assets to the bucket.</p>
+          </article>
+          <article class="workflow-step">
+            <span>STEP 03</span>
+            <h3>Review access</h3>
+            <p>Understand public access settings and grant only required read access.</p>
+          </article>
+          <article class="workflow-step">
+            <span>STEP 04</span>
+            <h3>Enable hosting</h3>
+            <p>Set the index document and test the S3 website endpoint.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div>
+          <h2 id="closing-title">Built for the next cloud step.</h2>
+          <p>Explore the code and continue the journey from static files to S3 hosting.</p>
+        </div>
+        <a class="button" href="https://github.com/Jothiharshan/s3-cloud-portfolio" target="_blank" rel="noopener noreferrer">See the source <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <p>Cloudfolio <span aria-hidden="true">·</span> Amazon S3 &amp; cloud storage learning project</p>
+      <a href="https://github.com/Jothiharshan/s3-cloud-portfolio" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
