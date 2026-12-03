@@ -1,0 +1,11 @@
+{
+  "name": "s3-cloud-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss --config ./tailwind.config.js --input ./src/tailwind.css --output ./assets/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
